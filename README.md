@@ -1,72 +1,61 @@
 # Backdoor Remote Access (RAT)
 
-🚀 **Backdoor Remote Access (RAT)** adalah proyek yang memungkinkan remote control komputer target melalui reverse shell yang berjalan sebagai Windows Service.
+**Backdoor Remote Access (RAT)** is an educational project designed to demonstrate remote computer access concepts through reverse shell communication and Windows Service integration.
 
-## 📌 **Fitur Utama**
-✅ Reverse shell otomatis saat target online  
-✅ Persistence (berjalan otomatis setelah restart)  
-✅ Berjalan sebagai Windows Service (tidak terlihat di Task Manager biasa)  
-✅ Stealth Mode (tanpa jendela console)  
-✅ Menggunakan WinSock untuk koneksi jaringan  
+## Features
+
+- Automatic reverse shell connection when the target becomes available.
+- Persistence mechanism across system restarts.
+- Windows Service integration.
+- Stealth mode without a visible console window.
+- Network communication using WinSock.
 
 ---
 
-## 📥 **Instalasi & Penggunaan**
+## Installation and Usage
 
-### 1️⃣ **Setup Server (Attacker)**
-1. Jalankan **Ngrok** untuk mendapatkan IP public:
+### 1. Server Setup
+
+1. Start **Ngrok** to establish a public TCP endpoint:
+
    ```sh
    ngrok tcp 4444
    ```
-2. Jalankan listener di server:
+
+2. Start the server-side listener:
+
    ```sh
    python attacker.py
    ```
-3. Server siap menerima koneksi dari target.
 
----
+3. The server is ready to receive incoming connections.
 
-### 2️⃣ **Setup Target (Victim)**
-1. **Compile `backdoor.cpp` menjadi `backdoor.exe`**:
+### 2. Target Setup
+
+1. Compile `backdoor.cpp` into an executable:
+
    ```sh
    g++ backdoor.cpp -o backdoor.exe -mwindows -lws2_32 -lwininet
    ```
-2. **Jalankan `backdoor.exe` di target sebagai service**:
-   ```sh
-   backdoor.exe install
-   ```
-3. **Sekarang, backdoor akan berjalan otomatis setiap kali target menyala.**
+
+2. Register the application as a Windows Service.
+
+3. Verify the service configuration and execution status.
+
+### 3. Session Management
+
+The server-side interface provides session management capabilities, including listing active connections and interacting with authorized test environments.
 
 ---
 
-### 3️⃣ **Mengontrol Target dari Server**
-1. **Cek sesi yang aktif**:
-   ```sh
-   sessions -l
-   ```
-2. **Masuk ke sesi target**:
-   ```sh
-   sessions -i 1
-   ```
-3. **Jalankan perintah di target (contoh)**:
-   ```sh
-   session-1> whoami
-   session-1> dir C:\Users
-   ```
+## Removal and Cleanup
+
+To remove the application from a test environment, ensure that its associated service and files are properly uninstalled.
 
 ---
 
-## 🛠 **Cara Menghapus Backdoor dari Target**
-Jika ingin menghapus backdoor dari sistem target:
-```sh
-sc stop WindowsUpdateSvc
-sc delete WindowsUpdateSvc
-del C:\Windows\System32\winupdate.exe
-```
+## Disclaimer
 
----
+This project is intended strictly for educational purposes, security research, and authorized penetration testing.
 
-## ⚠️ **Disclaimer**
-💀 **Proyek ini hanya untuk tujuan edukasi & penetration testing!**  
-⚠️ **Jangan digunakan untuk aktivitas ilegal!** Penggunaan tanpa izin bisa melanggar hukum di berbagai negara.  
-
+**Do not use this software on systems without explicit permission from their owners.** Unauthorized access to computer systems may violate applicable laws and regulations.
